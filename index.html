@@ -9,7 +9,7 @@
             --bg-base: #05070c;
             --text-main: #f1f5f9;
         }
-        .scene { width: 80px; height: 80px; perspective: 400px; margin-bottom: 20px; }
+        .scene { width: 34px; height: 34px; perspective: 200px; margin: 8px; }
         .cube {
             width: 100%; height: 100%;
             position: relative;
@@ -20,7 +20,7 @@
         .cube:hover { transform: rotateY(210deg) rotateX(210deg); }
         .face {
             position: absolute;
-            width: 80px; height: 80px;
+            width: 34px; height: 34px;
             background: rgba(0, 242, 254, 0.1);
             border: 2px solid rgba(0, 242, 254, 0.6);
             backdrop-filter: blur(4px);
@@ -29,15 +29,15 @@
             justify-content: center;
             font-weight: 900;
             color: var(--accent-cyan);
-            font-size: 1.2rem;
-            box-shadow: inset 0 0 15px rgba(0, 242, 254, 0.2);
+            font-size: 0.7rem;
+            box-shadow: inset 0 0 8px rgba(0, 242, 254, 0.2);
         }
-        .front  { transform: rotateY(0deg) translateZ(40px); }
-        .back   { transform: rotateY(180deg) translateZ(40px); }
-        .right  { transform: rotateY(90deg) translateZ(40px); }
-        .left   { transform: rotateY(-90deg) translateZ(40px); }
-        .top    { transform: rotateX(90deg) translateZ(40px); }
-        .bottom { transform: rotateX(-90deg) translateZ(40px); }
+        .front  { transform: rotateY(0deg) translateZ(17px); }
+        .back   { transform: rotateY(180deg) translateZ(17px); }
+        .right  { transform: rotateY(90deg) translateZ(17px); }
+        .left   { transform: rotateY(-90deg) translateZ(17px); }
+        .top    { transform: rotateX(90deg) translateZ(17px); }
+        .bottom { transform: rotateX(-90deg) translateZ(17px); }
 
         :root {
             --bg-base: #05070c;
@@ -67,7 +67,7 @@
             background-attachment: fixed;
             color: var(--text-main);
             min-height: 100vh;
-            padding: 40px 20px;
+            padding: 20px 20px 100px;
             display: flex;
             flex-direction: column;
             align-items: center;
@@ -77,29 +77,20 @@
             margin: 0;
         }
         header {
-            margin-bottom: 20px;
+            margin-bottom: 18px;
             display: flex;
-            flex-direction: column;
             align-items: center;
-            gap: 10px;
-            min-height: 120px;
-            position: relative;
+            gap: 14px;
             width: 100%;
             max-width: 1400px;
-            text-align: center;
         }
         header h1 {
-            font-size: 2.4rem;
+            flex: 1;
+            font-size: 1.6rem;
             font-weight: 700;
             letter-spacing: -0.5px;
             color: #fff;
             text-shadow: 0 0 20px rgba(0, 242, 254, 0.35);
-        }
-        .controls-container {
-            position: absolute;
-            right: 0;
-            top: 100%;
-            transform: translateY(-50%);
         }
         .grid-overlay {
             position: fixed;
@@ -157,34 +148,12 @@
     flex-direction: column;
     gap: 1px;
     position: relative;
-    width: calc((100% / 7) - 2px);
-    /* FORCE UNIFORM HEIGHT */
-    height: 85px !important; 
-    min-height: 85px !important;
-    max-height: 85px !important;
+    width: 100%;
+    height: 54px;
     overflow: hidden; /* This hides overflow so the cell doesn't expand */
     flex-shrink: 0;
 }
 
-    .calendar-inline-entry {
-        font-size: 0.5rem;
-        white-space: nowrap;
-        text-overflow: ellipsis;
-        overflow: hidden;
-    }
-    .calendar-day-cell.expanded {
-    position: absolute;
-    top: 50px; /* Adjust based on your header height */
-    left: 20px;
-    width: calc(100% - 40px) !important;
-    height: 300px !important;
-    z-index: 100;
-    background: rgba(10, 14, 22, 0.95) !important;
-    border: 1px solid var(--accent-cyan) !important;
-    padding: 20px !important;
-    box-shadow: 0 0 20px rgba(0, 242, 254, 0.2);
-    border-radius: 12px;
-}
 
 .calendar-cell-events-container {
     display: flex;
@@ -197,13 +166,6 @@
     padding-right: 2px;
 }
 
-.calendar-day-cell.expanded .calendar-inline-entry {
-    font-size: 0.9rem !important;
-    padding: 8px !important;
-    white-space: normal !important;
-}
-    /* Stop the controls container from pushing layout */
-    .controls-container { position: static; transform: none; margin-top: 10px; }
 }
         .ctrl-btn {
             background: rgba(255,255,255,0.03);
@@ -248,9 +210,9 @@
         .btn-danger:hover { background: rgba(248,113,113,0.2); border-color: rgba(248,113,113,0.4); }
         .dashboard {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            grid-template-columns: 2fr 1fr 1fr;
             gap: 16px;
-            margin-bottom: 35px;
+            margin-bottom: 16px;
         }
         .glass-panel {
             background: var(--glass-bg);
@@ -264,7 +226,6 @@
             display: flex;
             flex-direction: column;
             overflow: hidden;
-            min-height: 180px;
         }
         .card { position: relative; overflow: hidden; display: flex; flex-direction: column; justify-content: space-between; padding-bottom: 12px !important; }
         .card::after { content: ''; position: absolute; bottom: 0; left: 10%; width: 80%; height: 2px; opacity: 0.35; }
@@ -273,7 +234,7 @@
         .card.balance-card::after { background: #fff; box-shadow: 0 0 10px #fff; }
         .card h3 { margin-bottom: 4px; font-size: 0.8rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: 1px; font-weight: 600; }
         .card .context-lbl { font-size: 0.68rem; color: var(--text-muted); font-weight: 500; margin-bottom: 6px; letter-spacing: 0.3px; }
-        .card .value { font-size: 2rem; font-weight: 700; font-variant-numeric: tabular-nums; letter-spacing: -0.5px; }
+        .card .value { font-size: clamp(1.3rem, 2.4vw, 2rem); font-weight: 700; font-variant-numeric: tabular-nums; letter-spacing: -0.5px; }
         .card .projection-row {
             margin-top: 12px;
             padding-top: 10px;
@@ -292,25 +253,18 @@
         .proj-val.coral-tint { color: rgba(255,91,91,0.75); }
         .proj-val.cyan-tint { color: rgba(0,242,254,0.75); }
         .proj-val.green-tint { color: rgba(74,222,128,0.75); }
-        .workspace-layout { display: flex; flex-direction: column; gap: 16px; }
-        form {
-            display: grid;
-            grid-template-columns: repeat(5, 1fr);
-            gap: 16px;
-            align-items: end;
-            width: 100%;
+        /* Phone: what's coming up, the calendar, then the ledger. Wide screens: the calendar beside both lists */
+        .workspace-layout { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; }
+        #upcoming-panel { max-height: 330px; }
+        #ledger-panel { max-height: 480px; }
+        @media (min-width: 1000px) {
+            .workspace-layout { grid-template: "calendar upcoming" minmax(0, 2fr) "calendar ledger" minmax(0, 3fr) / minmax(0, 1.7fr) minmax(0, 1fr); }
+            #calendar-panel { grid-area: calendar; }
+            #upcoming-panel { grid-area: upcoming; }
+            #ledger-panel { grid-area: ledger; }
+            #upcoming-panel, #ledger-panel { height: 0; min-height: 100%; max-height: none; }
         }
-        .form-submit-wrapper { grid-column: span 1; }
-        .workspace-bottom-logs-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
-        @media (max-width: 1024px) {
-            form { grid-template-columns: repeat(2, 1fr); }
-            .form-submit-wrapper { grid-column: span 2; }
-        }
-        @media (max-width: 768px) {
-            form { grid-template-columns: 1fr; }
-            .form-submit-wrapper { grid-column: span 1; }
-            .workspace-bottom-logs-row { grid-template-columns: 1fr; }
-        }
+        form { display: grid; gap: 14px; }
         .section-title {
             font-size: 1.2rem;
             font-weight: 600;
@@ -405,7 +359,7 @@
         .delete-btn:hover { color: var(--accent-coral); }
         .calendar-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; flex-shrink: 0; }
         .calendar-month-title { font-weight: 700; font-size: 1.2rem; letter-spacing: -0.3px; }
-        .calendar-nav-buttons { display: flex; gap: 8px; }
+        .calendar-nav-buttons { display: flex; align-items: center; gap: 8px; }
         .calendar-nav-btn { background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.06); color: var(--text-main); padding: 6px 12px; border-radius: 6px; cursor: pointer; font-weight: bold; }
         .calendar-nav-btn:hover { background: rgba(255,255,255,0.08); }
         .calendar-grid-wrapper { display: flex; flex-direction: column; flex-grow: 1; min-height: 0; width: 100%; }
@@ -449,34 +403,154 @@
         .calendar-inline-entry.entry-income { background: rgba(0,242,254,0.06); color: var(--accent-cyan); border-color: rgba(0,242,254,0.12); }
         .calendar-inline-entry.entry-expense { background: rgba(255,91,91,0.06); color: var(--accent-coral); border-color: rgba(255,91,91,0.12); }
     
-#ledger-panel,#upcoming-panel{min-height:320px;}
-#calendar-panel{min-height:500px;}
-
-
-#ledger-panel,
-#upcoming-panel{
-    height: 420px !important;
-    min-height: 420px !important;
-    max-height: 420px !important;
+/* Questions, messages and the day view */
+#ask-dialog {
+    margin: auto; width: min(360px, calc(100vw - 32px)); padding: 24px;
+    background: rgba(10, 14, 22, 0.97); color: var(--text-main);
+    border: 1px solid rgba(255,255,255,0.08); border-radius: 16px; box-shadow: var(--glass-shadow);
 }
-
-#ledger-panel .log-scroll-wrapper,
-#upcoming-panel .log-scroll-wrapper{
-    overflow-y:auto;
-    flex:1;
+#ask-dialog::backdrop { background: rgba(0, 0, 0, 0.6); }
+#ask-dialog p { margin: 8px 0 16px; color: #94a3b8; font-size: 0.9rem; line-height: 1.45; overflow-wrap: anywhere; }
+#ask-dialog .action-btn { margin-top: 8px; }
+#toast {
+    position: fixed; left: 50%; bottom: 24px; transform: translate(-50%, 100px); z-index: 300;
+    display: flex; align-items: center; gap: 14px; max-width: calc(100vw - 32px); padding: 10px 14px;
+    background: rgba(16, 22, 34, 0.97); border: 1px solid rgba(0,242,254,0.25); border-radius: 12px;
+    box-shadow: var(--glass-shadow); font-size: 0.9rem; opacity: 0; visibility: hidden; transition: all 0.25s ease;
 }
+#toast.active { transform: translate(-50%, 0); opacity: 1; visibility: visible; }
+#toast span { overflow-wrap: anywhere; }
+#modal-content-area { display: flex; flex-direction: column; align-items: flex-start; gap: 14px; }
+.calendar-day-cell:not(.empty-cell) { cursor: pointer; }
+.edit-btn:hover { color: var(--accent-cyan); }
+.transaction-description { overflow-wrap: anywhere; }
+.recurring-badge, .transaction-date { white-space: nowrap; }
+/* A long name with a large amount: the amount goes on a line of its own */
+.transaction-item { flex-wrap: wrap; gap: 6px 12px; }
+.transaction-info { flex: 1 1 auto; min-width: min(130px, 100%); max-width: 100%; }
+.transaction-side-metrics { margin-left: auto; }
+@media (max-width: 380px) {
+    .transaction-item { gap: 6px 8px; padding: 10px; }
+    .transaction-info { min-width: 88px; }
+    .transaction-side-metrics { gap: 8px; }
+    .transaction-amount { font-size: 0.92rem; }
+    .transaction-description { font-size: 0.92rem; gap: 4px; }
+    .recurring-badge { font-size: 0.6rem; }
+}
+.empty-note { color: var(--text-muted); font-size: 0.85rem; padding: 10px 2px; }
+#cancel-edit-btn { margin-top: 2px; }
+#entry-dialog {
+    margin: auto; width: min(420px, calc(100vw - 28px)); max-height: calc(100dvh - 28px); overflow-y: auto; padding: 22px;
+    background: rgba(10, 14, 22, 0.97); color: var(--text-main);
+    border: 1px solid rgba(255,255,255,0.08); border-radius: 16px; box-shadow: var(--glass-shadow);
+}
+#entry-dialog::backdrop { background: rgba(0, 0, 0, 0.6); }
+#entry-dialog .section-title { margin-bottom: 14px; }
+#add-btn {
+    position: fixed; right: 20px; bottom: 22px; z-index: 50; width: 58px; height: 58px; border: none; border-radius: 50%;
+    background: linear-gradient(90deg, #00c6ff 0%, #00f2fe 100%); color: #030712; font-size: 2rem; line-height: 1; cursor: pointer;
+    box-shadow: 0 4px 20px rgba(0,242,254,0.35); transition: all 0.25s ease;
+}
+#add-btn span { display: none; }
+@media (min-width: 1000px) {
+    #add-btn { position: static; width: auto; height: auto; padding: 9px 18px; border-radius: 8px; font-size: 0.9rem; font-weight: 700; }
+    #add-btn span { display: inline; }
+    body { padding-bottom: 24px; }
+}
+#add-btn:hover { transform: translateY(-2px); box-shadow: 0 6px 24px rgba(0,242,254,0.5); }
 
+/* Net balance: the number the page is for, with the forecast beside it */
+.balance-card { flex-flow: row wrap; align-items: flex-start; gap: 4px 16px; }
+.forecast h3 { white-space: nowrap; }
+.projection-row { flex-wrap: wrap; gap: 0 8px; }
+.card.balance-card .value { font-size: 2.7rem; line-height: 1.15; }
+#rollover-indicator { font-size: 0.75rem; color: var(--text-muted); margin-top: 4px; }
+.forecast { text-align: right; }
+.forecast .proj-val { font-size: 1.4rem; font-weight: 600; font-variant-numeric: tabular-nums; margin-top: 18px; }
+/* No room beside the balance: the forecast goes on a line under it */
+@media (max-width: 768px), (min-width: 1000px) and (max-width: 1199px) {
+    .forecast { flex-basis: 100%; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 2px 8px; margin-top: 8px; padding-top: 10px; border-top: 1px solid rgba(255,255,255,0.04); }
+    .forecast h3 { margin: 0; }
+    .forecast .proj-val { font-size: 1.1rem; margin: 0; }
+}
+@media (max-width: 999px) {
+    .dashboard { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 12px; }
+    .balance-card { grid-column: span 2; }
+}
+@media (max-width: 768px) {
+    body { padding: 12px 14px 100px; }
+    .card.balance-card .value { font-size: clamp(1.7rem, 9vw, 2.4rem); }
+    .card .value { font-size: clamp(0.95rem, 5.2vw, 1.6rem); }
+    .glass-panel { padding: 16px 14px; }
+    #toast { bottom: 94px; }
+    .card h3 { letter-spacing: 0.5px; font-size: 0.75rem; }
+
+    /* The calendar shows dots: names don't fit. Tapping a day lists them */
+    .calendar-days-grid { grid-auto-rows: 54px; }
+    .calendar-day-cell { align-items: center; padding-top: 6px; }
+    .calendar-day-number { align-self: center; }
+    .calendar-cell-events-container { flex-direction: row; flex-wrap: wrap; justify-content: center; align-content: flex-start; gap: 3px; margin-top: 5px; overflow: hidden; }
+    .calendar-inline-entry { width: 7px; height: 7px; padding: 0; border: none; border-radius: 50%; font-size: 0; }
+    .calendar-inline-entry.entry-income { background: var(--accent-cyan); }
+    .calendar-inline-entry.entry-expense { background: var(--accent-coral); }
+}
+@media (max-width: 480px) {
+    .calendar-header { flex-wrap: wrap; gap: 10px; }
+    .calendar-nav-buttons { width: 100%; align-items: center; }
+    #calendar-title { flex: 1; }
+}
 </style>
 </head>
 <body>
 
 <div class="grid-overlay"></div>
+<dialog id="entry-dialog">
+    <div class="section-title" id="form-title">Add Transaction</div>
+    <form id="transaction-form">
+        <div class="form-group">
+            <label for="description">Description</label>
+            <input type="text" id="description" placeholder="Paycheck, Tools, Insurance" autocomplete="off" required>
+        </div>
+        <div class="form-group">
+            <label for="amount">Amount ($)</label>
+            <input type="number" id="amount" step="0.01" min="0.01" inputmode="decimal" placeholder="0.00" required>
+        </div>
+        <div class="form-group">
+            <label for="date">Starting Date</label>
+            <input type="date" id="date" required>
+        </div>
+        <div class="form-group">
+            <label for="type">Type</label>
+            <select id="type">
+                <option value="expense">Expense</option>
+                <option value="income">Income</option>
+            </select>
+        </div>
+        <div class="form-group">
+            <label for="frequency">Schedule / Frequency</label>
+            <select id="frequency">
+                <option value="one-time">One-Time</option>
+                <option value="weekly">Weekly</option>
+                <option value="bi-weekly">Bi-Weekly</option>
+                <option value="semi-monthly">Semi-Monthly</option>
+                <option value="monthly">Monthly</option>
+                <option value="yearly">Yearly</option>
+            </select>
+        </div>
+        <div class="form-group form-submit-wrapper">
+            <button type="submit" class="submit-action-btn" id="submit-btn">Log Transaction</button>
+            <button type="button" class="action-btn btn-secondary" id="cancel-edit-btn">Cancel</button>
+        </div>
+    </form>
+</dialog>
+<dialog id="ask-dialog"></dialog>
+<div id="toast" role="status"></div>
 <input type="file" id="wallpaper-input" accept="image/*" style="display: none;">
 
 <div class="settings-drawer" id="settings-drawer">
     <div class="settings-header">
         <h2>Settings</h2>
-        <button class="close-drawer" id="close-settings-btn">&times;</button>
+        <button class="close-drawer" id="close-settings-btn" aria-label="Close settings">&times;</button>
     </div>
     <div class="setting-section">
         <h4>Visual Customization</h4>
@@ -508,87 +582,55 @@
         </div>
     </div>
     <h1>Pro Budget</h1>
-    <div class="controls-container">
-        <button class="ctrl-btn" id="open-settings-btn">⚙️ Settings</button>
-    </div>
+    <button type="button" id="add-btn" aria-label="Add transaction" title="Add transaction">+<span> Add</span></button>
+    <button class="ctrl-btn" id="open-settings-btn" aria-label="Settings" title="Settings">⚙️</button>
 </header>
 
 <div class="container">
     <div class="dashboard">
-        <div class="glass-panel card income-card">
-            <div>
-                <h3>Total Income</h3>
-                <div class="context-lbl" id="income-context-label">Active History</div>
-                <div id="rollover-indicator" style="font-size: 0.65rem; color: var(--accent-green);"></div>
-                <div id="total-income" class="value income">$0.00</div>
-            </div>
-            <div class="projection-row">
-                <span>Upcoming income:</span>
-                <span id="scheduled-income-val" class="proj-val cyan-tint">$0.00</span>
-            </div>
-        </div>
-        <div class="glass-panel card expense-card">
-            <div>
-                <h3>Total Expenses</h3>
-                <div class="context-lbl" id="expense-context-label">Active History</div>
-                <div id="total-expenses" class="value expense">$0.00</div>
-            </div>
-            <div class="projection-row">
-                <span>Upcoming expenses:</span>
-                <span id="upcoming-expenses-val" class="proj-val coral-tint">$0.00</span>
-            </div>
-        </div>
         <div class="glass-panel card balance-card">
             <div>
                 <h3>Net Balance</h3>
                 <div class="context-lbl" id="balance-context-label">Active History</div>
                 <div id="net-balance" class="value neutral">$0.00</div>
+                <div id="rollover-indicator"></div>
+            </div>
+            <div class="forecast">
+                <h3>Month End Forecast</h3>
+                <div id="projected-balance-val" class="proj-val">$0.00</div>
+            </div>
+        </div>
+        <div class="glass-panel card income-card">
+            <div>
+                <h3>Income</h3>
+                <div class="context-lbl" id="income-context-label">Active History</div>
+                <div id="total-income" class="value income">$0.00</div>
             </div>
             <div class="projection-row">
-                <span>Month End Forecast:</span>
-                <span id="projected-balance-val" class="proj-val">$0.00</span>
+                <span>Upcoming</span>
+                <span id="scheduled-income-val" class="proj-val cyan-tint">$0.00</span>
+            </div>
+        </div>
+        <div class="glass-panel card expense-card">
+            <div>
+                <h3>Expenses</h3>
+                <div class="context-lbl" id="expense-context-label">Active History</div>
+                <div id="total-expenses" class="value expense">$0.00</div>
+            </div>
+            <div class="projection-row">
+                <span>Upcoming</span>
+                <span id="upcoming-expenses-val" class="proj-val coral-tint">$0.00</span>
             </div>
         </div>
     </div>
 
     <div class="workspace-layout">
-        <div class="glass-panel" id="input-panel">
-            <div class="section-title">Add Transaction</div>
-            <form id="transaction-form">
-                <div class="form-group">
-                    <label for="description">Description</label>
-                    <input type="text" id="description" placeholder="Paycheck, Tools, Insurance" autocomplete="off" required>
+            <div class="glass-panel" id="upcoming-panel" >
+                <div class="section-title">Upcoming</div>
+                <div class="log-scroll-wrapper">
+                    <ul id="calendar-list" class="scroller-list"></ul>
                 </div>
-                <div class="form-group">
-                    <label for="amount">Amount ($)</label>
-                    <input type="number" id="amount" step="0.01" placeholder="0.00" required>
-                </div>
-                <div class="form-group">
-                    <label for="date">Starting Date</label>
-                    <input type="date" id="date" required>
-                </div>
-                <div class="form-group">
-                    <label for="type">Type</label>
-                    <select id="type">
-                        <option value="expense">Expense</option>
-                        <option value="income">Income</option>
-                    </select>
-                </div>
-                <div class="form-group">
-                    <label for="frequency">Schedule / Frequency</label>
-                    <select id="frequency">
-                        <option value="one-time">One-Time</option>
-                        <option value="weekly">Weekly</option>
-                        <option value="bi-weekly">Bi-Weekly</option>
-                        <option value="semi-monthly">Semi-Monthly</option>
-                        <option value="monthly">Monthly</option>
-                    </select>
-                </div>
-                <div class="form-group form-submit-wrapper">
-                    <button type="submit" class="submit-action-btn">Log Transaction</button>
-                </div>
-            </form>
-        </div>
+            </div>
 
         <div class="glass-panel" id="calendar-panel">
     <div id="calendar-modal" class="modal-overlay">
@@ -599,11 +641,12 @@
     </div>
 
     <div class="calendar-header">
-        <div class="calendar-month-title section-title" style="margin-bottom: 0;">Calendar Overview</div>
+        <div class="calendar-month-title section-title" style="margin-bottom: 0;">Calendar</div>
         <div class="calendar-nav-buttons">
             <div class="calendar-month-title" id="calendar-title" style="margin-right: 14px; font-size: 1rem;">Month Year</div>
-            <button class="calendar-nav-btn" id="prev-month-btn">&lt;</button>
-            <button class="calendar-nav-btn" id="next-month-btn">&gt;</button>
+            <button class="calendar-nav-btn" id="today-btn">Today</button>
+            <button class="calendar-nav-btn" id="prev-month-btn" aria-label="Previous month">&lt;</button>
+            <button class="calendar-nav-btn" id="next-month-btn" aria-label="Next month">&gt;</button>
         </div>
     </div>
     <div class="calendar-grid-wrapper">
@@ -614,558 +657,436 @@
     </div>
 </div>
 
-        <div class="workspace-bottom-logs-row">
             <div class="glass-panel" id="ledger-panel" >
-                <div class="section-title">Active Ledger Log</div>
+                <div class="section-title">Ledger</div>
                 <div class="log-scroll-wrapper">
                     <ul id="transaction-list" class="scroller-list"></ul>
                 </div>
             </div>
-            <div class="glass-panel" id="upcoming-panel" >
-                <div class="section-title">Upcoming Schedule</div>
-                <div class="log-scroll-wrapper">
-                    <ul id="calendar-list" class="scroller-list"></ul>
-                </div>
-            </div>
-        </div>
     </div>
 </div>
 
 <script>
-    // ── State ────────────────────────────────────────────────────────────────
-    let transactions      = JSON.parse(localStorage.getItem('transactions'))       || [];
-    let deletedExceptions = JSON.parse(localStorage.getItem('deletedExceptions'))  || [];
+    // ── Dates: always 'YYYY-MM-DD' text, so time zones and clock changes can't move them ──
+    const DAY = 86400000, FREQS = ['one-time', 'weekly', 'bi-weekly', 'semi-monthly', 'monthly', 'yearly'];
+    const pad      = n => String(n).padStart(2, '0');
+    const ymd      = (y, m, d) => new Date(Date.UTC(y, m, d)).toISOString().slice(0, 10);
+    const today    = () => { const d = new Date(); return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`; };
+    const parts    = s => { const [y, m, d] = s.split('-').map(Number); return { y, m: m - 1, d }; };
+    const toMs     = s => { const { y, m, d } = parts(s); return Date.UTC(y, m, d); };
+    const addDays  = (s, n) => new Date(toMs(s) + n * DAY).toISOString().slice(0, 10);
+    const lastDay  = (y, m) => new Date(Date.UTC(y, m + 1, 0)).getUTCDate();
+    const realDate = s => typeof s === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(s) && +s.slice(0, 4) >= 1900 && !isNaN(toMs(s)) && ymd(parts(s).y, parts(s).m, parts(s).d) === s;
+    const pretty   = (s, opts) => new Date(toMs(s)).toLocaleDateString('en-US', { timeZone: 'UTC', ...opts });
+    const recurs   = t => !!t.frequency && t.frequency !== 'one-time';
 
-    // Shared rollover balance — calculated once per sync cycle, used by both
-    // updateDashboard() and renderLists()
-    let rolloverBalance = 0;
+    /** Every date a transaction falls on from `from` to `to`, by its schedule alone. The calendar, the lists and the totals all use this. */
+    function schedule(t, from, to) {
+        const out = [], add = s => { if (s >= t.date && s >= from && s <= to) out.push(s); };
+        if (!recurs(t)) { add(t.date); return out; }
+        if (t.frequency === 'weekly' || t.frequency === 'bi-weekly') {
+            const step = t.frequency === 'weekly' ? 7 : 14;
+            const skip = Math.max(0, Math.floor((toMs(from) - toMs(t.date)) / DAY / step));
+            for (let s = addDays(t.date, skip * step); s <= to; s = addDays(s, step)) add(s);
+            return out;
+        }
+        // The rest go by the day of the month; in a month too short for it, that's the month's last day
+        const { y, m, d } = parts(t.date);
+        const days = t.frequency !== 'semi-monthly' ? [d] : d > 15 ? [d - 15, d] : [d, d + 15];
+        const step = t.frequency === 'yearly' ? 12 : 1;
+        const first = parts(from > t.date ? from : t.date), end = parts(to);
+        let i = Math.max(0, Math.floor(((first.y - y) * 12 + first.m - m) / step)) * step;
+        for (; y * 12 + m + i <= end.y * 12 + end.m; i += step) {
+            const yy = y + Math.floor((m + i) / 12), mm = (m + i) % 12;
+            for (const day of days) add(ymd(yy, mm, Math.min(day, lastDay(yy, mm))));
+        }
+        return out;
+    }
 
-    // ── DOM refs ─────────────────────────────────────────────────────────────
-    const form              = document.getElementById('transaction-form');
-    const descriptionInput  = document.getElementById('description');
-    const amountInput       = document.getElementById('amount');
-    const dateInput         = document.getElementById('date');
-    const typeInput         = document.getElementById('type');
-    const frequencyInput    = document.getElementById('frequency');
+    /** The same, without the ones that were deleted or come after the end of the series */
+    function occurrences(t, from, to) {
+        const gone = new Set(deletedExceptions.filter(ex => ex.baseId === t.id).map(ex => ex.date));
+        return schedule(t, from, t.end && t.end < to ? t.end : to).filter(s => !gone.has(s));
+    }
 
-    const activeLedgerList      = document.getElementById('transaction-list');
-    const upcomingScheduleList  = document.getElementById('calendar-list');
-    const calendarDaysContainer = document.getElementById('calendar-days-container');
-    const calendarTitleDisplay  = document.getElementById('calendar-title');
+    // ── Saved data ────────────────────────────────────────────────────────────
+    let lastId = 0;
+    const newId = () => lastId = Math.max(Date.now(), lastId + 1);
 
-    const incomeDisplay           = document.getElementById('total-income');
-    const expenseDisplay          = document.getElementById('total-expenses');
-    const balanceDisplay          = document.getElementById('net-balance');
-    const scheduledIncomeDisplay  = document.getElementById('scheduled-income-val');
-    const upcomingExpensesDisplay = document.getElementById('upcoming-expenses-val');
-    const projectedBalanceDisplay = document.getElementById('projected-balance-val');
-    const rolloverIndicator       = document.getElementById('rollover-indicator');
+    /** A transaction as it should be, or null when it can't be used */
+    function cleaned(t) {
+        if (!t || typeof t !== 'object' || !realDate(t.date) || t.amount === null || t.amount === '' || !Number.isFinite(Number(t.amount))) return null;
+        const c = {
+            id: Number.isFinite(t.id) ? t.id : newId(),
+            description: String(t.description ?? '').trim() || 'Untitled',
+            amount: Number(t.amount),
+            date: t.date,
+            type: t.type === 'income' ? 'income' : 'expense',
+            frequency: FREQS.includes(t.frequency) ? t.frequency : 'one-time'
+        };
+        if (realDate(t.end)) c.end = t.end;
+        return c;
+    }
 
-    const incomeContextLabel  = document.getElementById('income-context-label');
-    const expenseContextLabel = document.getElementById('expense-context-label');
-    const balanceContextLabel = document.getElementById('balance-context-label');
+    /** Older versions let semi-monthly and month-end dates drift, so a deleted one can be some days off: it moves to the nearest real date */
+    function snapExceptions(list, items) {
+        return list.filter(ex => ex && realDate(ex.date)).map(ex => {
+            const t = items.find(t => t.id === ex.baseId);
+            if (!t || !recurs(t)) return ex;
+            const near = schedule(t, addDays(ex.date, -10), addDays(ex.date, 10));
+            if (!near.length || near.includes(ex.date)) return ex;
+            const off = s => Math.abs(toMs(s) - toMs(ex.date));
+            return { baseId: ex.baseId, date: near.reduce((a, b) => off(b) < off(a) ? b : a) };
+        });
+    }
 
-    const drawer = document.getElementById('settings-drawer');
+    function readList(key) {
+        const raw = localStorage.getItem(key);
+        try {
+            const l = JSON.parse(raw);
+            if (l === null) return [];
+            if (Array.isArray(l)) return l;
+        } catch { /* damaged: below */ }
+        if (raw !== 'undefined') try { localStorage.setItem(key + '-damaged', raw); } catch { /* no room for a copy */ }
+        return [];
+    }
+    function readAll() {
+        const raw = readList('transactions'), items = raw.map(cleaned).filter(Boolean);
+        if (items.length < raw.length) try { localStorage.setItem('transactions-damaged', JSON.stringify(raw)); } catch { /* no room for a copy */ }
+        return { items, exceptions: snapExceptions(readList('deletedExceptions'), items) };
+    }
 
-document.getElementById('open-settings-btn').addEventListener('click', () => {
-    drawer.classList.add('open');
-    document.body.style.overflow = 'hidden'; // Prevents scrolling when menu is open
-});
+    let transactions = [], deletedExceptions = [];
+    ({ items: transactions, exceptions: deletedExceptions } = readAll());
 
-document.getElementById('close-settings-btn').addEventListener('click', () => {
-    drawer.classList.remove('open');
-    document.body.style.overflow = ''; // Re-enables scrolling
-});
-    const openSettingsBtn = document.getElementById('open-settings-btn');
-    const closeSettingsBtn= document.getElementById('close-settings-btn');
-    const wallInput       = document.getElementById('wallpaper-input');
-    const selectWallBtn   = document.getElementById('select-wall-btn');
-    const resetWallBtn    = document.getElementById('reset-wall-btn');
-    const exportBtn       = document.getElementById('export-month-btn');
-    const resetBtn        = document.getElementById('master-reset-btn');
-    const prevMonthBtn    = document.getElementById('prev-month-btn');
-    const nextMonthBtn    = document.getElementById('next-month-btn');
-    const importBtn       = document.getElementById('import-btn');
-    const importFileInput = document.getElementById('import-file-input');
-    
+    function save() {
+        try {
+            localStorage.setItem('transactions', JSON.stringify(transactions));
+            localStorage.setItem('deletedExceptions', JSON.stringify(deletedExceptions));
+        } catch { toast('Not saved: this browser has no room left. Use Save Data to keep a copy.'); return false; }
+        return true;
+    }
 
-    let calendarFocusDate = new Date();
-    const todayStr = new Date().toISOString().split('T')[0];
-    dateInput.value = todayStr;
+    /** Makes a change, saves it, and offers to undo it */
+    function change(what, fn) {
+        const before = JSON.stringify([transactions, deletedExceptions]);
+        fn();
+        const ok = save();
+        render();
+        if (ok) toast(what, () => { [transactions, deletedExceptions] = JSON.parse(before); stopEditing(); if (save()) toast('Undone'); render(); });
+    }
 
-    // ── Helpers ───────────────────────────────────────────────────────────────
+    // ── DOM refs and small helpers ────────────────────────────────────────────
+    const $ = id => document.getElementById(id);
+    /** Builds an element. Text goes in as text, so any description is safe to show */
+    function el(tag, props = {}, ...children) {
+        const e = Object.assign(document.createElement(tag), props);
+        e.append(...children.filter(c => c !== null));
+        return e;
+    }
+    const money = n => {
+        const c = Math.round(n * 100) / 100;
+        return (c < 0 ? '-$' : '$') + Math.abs(c).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    };
+    const signed = t => t.type === 'income' ? t.amount : -t.amount;
 
-    /** Returns true if transaction t fires on targetDateStr, respecting deletedExceptions. */
-    function transactionMatchesDate(t, targetDateStr) {
-        if (deletedExceptions.some(ex => ex.baseId === t.id && ex.date === targetDateStr)) return false;
-        if (t.date === targetDateStr) return true;
-        if (!t.frequency || t.frequency === 'one-time') return false;
-        const start  = new Date(t.date + 'T00:00:00');
-        const target = new Date(targetDateStr + 'T00:00:00');
-        if (target <= start) return false;
-        const diffDays = Math.round((target - start) / 86400000);
-        switch (t.frequency) {
-            case 'weekly':       return diffDays % 7  === 0;
-            case 'bi-weekly':    return diffDays % 14 === 0;
-            case 'semi-monthly': return target.getDate() === start.getDate() ||
-                                        target.getDate() === start.getDate() + 15 ||
-                                        (start.getDate() > 15 && target.getDate() === start.getDate() - 15);
-            case 'monthly':      return target.getDate() === start.getDate() &&
-                                        (target.getFullYear() !== start.getFullYear() ||
-                                         target.getMonth()    !== start.getMonth());
-            default: return false;
+    let toastTimer;
+    function toast(text, undo) {
+        const box = $('toast');
+        box.replaceChildren(el('span', { innerText: text }), undo ? el('button', { type: 'button', className: 'ctrl-btn', innerText: 'Undo', onclick: undo }) : '');
+        box.classList.add('active');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => box.classList.remove('active'), undo ? 9000 : 4000);
+    }
+
+    /** Asks with one button per choice; gives the chosen value, or null for Cancel, Escape or a click outside */
+    function ask(title, text, choices) {
+        return new Promise(done => {
+            const box = $('ask-dialog');
+            // Answered right away: the dialog's own close event comes later, and must not answer the next question
+            const answer = value => { box.oncancel = box.onclick = null; if (box.open) box.close(); done(value); };
+            const button = (label, value, cls) => el('button', { type: 'button', className: 'action-btn ' + cls, innerText: label, onclick: () => answer(value) });
+            box.replaceChildren(el('h3', { innerText: title }), el('p', { innerText: text }),
+                ...choices.map(([label, value, danger]) => button(label, value, danger ? 'btn-danger' : 'btn-secondary')), button('Cancel', null, 'btn-secondary'));
+            box.onclick = e => { if (e.target === box) answer(null); };
+            box.oncancel = e => { e.preventDefault(); answer(null); };
+            box.showModal();
+        });
+    }
+
+    // ── What's on screen ──────────────────────────────────────────────────────
+    const now = new Date();
+    let focus = { y: now.getFullYear(), m: now.getMonth() };
+
+    function render() {
+        const { y, m } = focus, t0 = today();
+        const from = ymd(y, m, 1), to = ymd(y, m, lastDay(y, m)), before = addDays(from, -1);
+
+        // Everything before this month rolls over into it
+        let rollover = 0;
+        const items = [];
+        transactions.forEach(t => {
+            rollover += occurrences(t, t.date, before).length * signed(t);
+            occurrences(t, from, to).forEach(date => items.push({ t, date }));
+        });
+        items.sort((a, b) => a.date < b.date ? -1 : a.date > b.date ? 1 : 0);
+
+        const cleared = items.filter(i => i.date <= t0), coming = items.filter(i => i.date > t0);
+        renderCalendar(items, t0);
+        renderLists(cleared, coming, rollover);
+        renderTotals(cleared, coming, rollover);
+    }
+
+    function renderCalendar(items, t0) {
+        const { y, m } = focus, box = $('calendar-days-container');
+        $('calendar-title').innerText = pretty(ymd(y, m, 1), { month: 'long', year: 'numeric' });
+        box.replaceChildren();
+        for (let i = new Date(Date.UTC(y, m, 1)).getUTCDay(); i > 0; i--) box.append(el('div', { className: 'calendar-day-cell empty-cell' }));
+        for (let d = 1; d <= lastDay(y, m); d++) {
+            const date = ymd(y, m, d), onDay = items.filter(i => i.date === date);
+            box.append(el('div', { className: 'calendar-day-cell' + (date === t0 ? ' current-today-cell' : ''), onclick: () => showDay(date, onDay) },
+                el('div', { className: 'calendar-day-number', innerText: d }),
+                el('div', { className: 'calendar-cell-events-container' }, ...onDay.map(({ t }) =>
+                    el('div', { className: `calendar-inline-entry entry-${t.type}`, innerText: `${t.description} (${money(t.amount)})` })))));
         }
     }
 
-    /** Advance scanDate by one frequency step. Mutates the Date in place. */
-    function advanceByFrequency(date, frequency) {
-        if (frequency === 'weekly')       date.setDate(date.getDate() + 7);
-        else if (frequency === 'bi-weekly')  date.setDate(date.getDate() + 14);
-        else if (frequency === 'semi-monthly') date.setDate(date.getDate() + 15);
-        else if (frequency === 'monthly') date.setMonth(date.getMonth() + 1);
+    /** A day, opened from the calendar */
+    function showDay(date, onDay) {
+        $('modal-content-area').replaceChildren(
+            el('h3', { innerText: pretty(date, { weekday: 'long', month: 'long', day: 'numeric' }) }),
+            el('ul', { className: 'scroller-list' }, ...onDay.map(i => row(i, `upcoming-${i.t.type}`, null))),
+            el('button', { type: 'button', className: 'ctrl-btn', innerText: '+ Add on this day', onclick: () => { closeDay(); stopEditing(); $('date').value = date; openEntry(); } }));
+        $('calendar-modal').classList.add('active');
+    }
+    const closeDay = () => $('calendar-modal').classList.remove('active');
+
+    function row({ t, date }, cls, balance) {
+        return el('li', { className: 'transaction-item ' + cls },
+            el('div', { className: 'transaction-info' },
+                el('span', { className: 'transaction-description' }, t.description, recurs(t) ? el('span', { className: 'recurring-badge', innerText: `🔁 ${t.frequency}` }) : null),
+                el('span', { className: 'transaction-date', innerText: pretty(date, { month: 'short', day: 'numeric', year: 'numeric' }) }),
+                balance === null ? null : el('span', { className: 'running-total-box' }, 'Balance: ', el('span', { className: 'running-total-value', innerText: money(balance) }))),
+            el('div', { className: 'transaction-side-metrics' },
+                el('span', { className: `transaction-amount ${t.type}`, innerText: (t.type === 'income' ? '+' : '-') + money(t.amount) }),
+                el('button', { type: 'button', className: 'delete-btn edit-btn', innerText: '✎', title: 'Edit', ariaLabel: `Edit ${t.description}`, onclick: () => startEditing(t, date) }),
+                el('button', { type: 'button', className: 'delete-btn', innerText: '×', title: 'Delete', ariaLabel: `Delete ${t.description}`, onclick: () => remove(t, date) })));
     }
 
-    // ── Rollover calculation ──────────────────────────────────────────────────
-
-    /**
-     * Calculates the cumulative net balance of ALL transactions whose fire-dates
-     * fall strictly BEFORE the first day of the currently-viewed month.
-     * Result is stored in the module-level `rolloverBalance`.
-     */
-    function computeRollover() {
-        const focusYear  = calendarFocusDate.getFullYear();
-        const focusMonth = calendarFocusDate.getMonth();
-        const startOfFocusMonth = new Date(focusYear, focusMonth, 1, 0, 0, 0);
-
-        rolloverBalance = 0;
-
-        transactions.forEach(t => {
-            const start = new Date(t.date + 'T00:00:00');
-
-            if (!t.frequency || t.frequency === 'one-time') {
-                // One-time: only counts if it fired before this month
-                if (start < startOfFocusMonth) {
-                    const ds = start.toISOString().split('T')[0];
-                    if (!deletedExceptions.some(ex => ex.baseId === t.id && ex.date === ds)) {
-                        rolloverBalance += t.type === 'income' ? t.amount : -t.amount;
-                    }
-                }
-                return;
-            }
-
-            // Recurring: walk every occurrence that falls before this month
-            let scan = new Date(start);
-            while (scan < startOfFocusMonth) {
-                const ds = scan.toISOString().split('T')[0];
-                if (!deletedExceptions.some(ex => ex.baseId === t.id && ex.date === ds)) {
-                    rolloverBalance += t.type === 'income' ? t.amount : -t.amount;
-                }
-                advanceByFrequency(scan, t.frequency);
-            }
-        });
+    function renderLists(cleared, coming, rollover) {
+        let balance = rollover;
+        const empty = text => el('li', { className: 'empty-note', innerText: text });
+        const done = cleared.map(i => row(i, '', balance += signed(i.t))).reverse();   // most recent first
+        $('transaction-list').replaceChildren(...(done.length ? done : [empty('Nothing yet this month.')]));
+        $('calendar-list').replaceChildren(...(coming.length ? coming.map(i => row(i, `upcoming-${i.t.type}`, null)) : [empty('Nothing coming up this month.')]));
     }
 
-    // ── Calendar grid ─────────────────────────────────────────────────────────
-    function renderCalendarGrid() {
-    calendarDaysContainer.innerHTML = '';
-    const year  = calendarFocusDate.getFullYear();
-    const month = calendarFocusDate.getMonth();
-    const monthNames = ["January","February","March","April","May","June","July","August","September","October","November","December"];
-    calendarTitleDisplay.innerText = `${monthNames[month]} ${year}`;
-
-    const firstDayIndex   = new Date(year, month, 1).getDay();
-    const totalDaysInMonth= new Date(year, month + 1, 0).getDate();
-    
-    // Close modal logic
-    const modal = document.getElementById('calendar-modal');
-    document.getElementById('close-modal-btn').onclick = () => modal.classList.remove('active');
-
-    for (let i = 0; i < firstDayIndex; i++) {
-        const empty = document.createElement('div');
-        empty.className = 'calendar-day-cell empty-cell';
-        calendarDaysContainer.appendChild(empty);
+    function renderTotals(cleared, coming, rollover) {
+        const sum = (list, type) => list.reduce((n, { t }) => t.type === type ? n + t.amount : n, 0);
+        const round = n => Math.round(n * 100) / 100;
+        const income = sum(cleared, 'income'), spent = sum(cleared, 'expense'), incomeLeft = sum(coming, 'income'), spentLeft = sum(coming, 'expense');
+        const balance = round(rollover + income - spent), forecast = round(balance + incomeLeft - spentLeft);
+        const label = pretty(ymd(focus.y, focus.m, 1), { month: 'short', year: 'numeric' }) + ' View';
+        for (const id of ['income-context-label', 'expense-context-label', 'balance-context-label']) $(id).innerText = label;
+        $('rollover-indicator').innerText    = round(rollover) !== 0 ? `Includes ${money(rollover)} Rollover` : '';
+        $('total-income').innerText          = money(income);
+        $('total-expenses').innerText        = money(spent);
+        $('net-balance').innerText           = money(balance);
+        $('scheduled-income-val').innerText  = money(incomeLeft);
+        $('upcoming-expenses-val').innerText = money(spentLeft);
+        $('projected-balance-val').innerText = money(forecast);
+        $('net-balance').className           = 'value ' + (balance < 0 ? 'expense' : balance > 0 ? 'positive-green' : 'neutral');
+        $('projected-balance-val').className = 'proj-val' + (forecast < 0 ? ' coral-tint' : forecast > 0 ? ' green-tint' : '');
     }
 
-    for (let day = 1; day <= totalDaysInMonth; day++) {
-        const cell = document.createElement('div');
-        cell.className = 'calendar-day-cell';
-        
-        // Setup inner content
-        cell.innerHTML = `<div class="calendar-day-number">${day}</div><div class="calendar-cell-events-container"></div>`;
-        const eventsContainer = cell.querySelector('.calendar-cell-events-container');
-        const targetDateStr = `${year}-${String(month+1).padStart(2,'0')}-${String(day).padStart(2,'0')}`;
+    // ── Add and edit ──────────────────────────────────────────────────────────
+    const form = $('transaction-form');
+    let editing = null;   // { id, date }: the transaction being edited, and which of its dates was picked
 
-        // Populate content
-        transactions.forEach(t => {
-            if (transactionMatchesDate(t, targetDateStr)) {
-                const entry = document.createElement('div');
-                entry.className = `calendar-inline-entry entry-${t.type}`;
-                entry.innerText = `${t.description} ($${t.amount})`;
-                eventsContainer.appendChild(entry);
-            }
-        });
+    const entry = $('entry-dialog');
+    const openEntry = () => { if (!entry.open) entry.showModal(); };
+    $('add-btn').addEventListener('click', () => { stopEditing(); openEntry(); });
 
-        // Click handler to open modal
-        cell.addEventListener('click', () => {
-            if (eventsContainer.innerHTML.trim() !== "") {
-                document.getElementById('modal-content-area').innerHTML = `<h3>Day: ${day}</h3>${eventsContainer.innerHTML}`;
-                modal.classList.add('active');
-            }
-        });
-
-        calendarDaysContainer.appendChild(cell);
+    function startEditing(t, date) {
+        closeDay();
+        editing = { id: t.id, date };
+        $('description').value = t.description;
+        $('amount').value      = t.amount;
+        $('date').value        = date;
+        $('type').value        = t.type;
+        $('frequency').value   = t.frequency || 'one-time';
+        $('form-title').innerText = 'Edit Transaction';
+        $('submit-btn').innerText = 'Save Changes';
+        openEntry();
     }
-}
-
-    // ── Ledger & upcoming lists ───────────────────────────────────────────────
-    function renderLists() {
-        activeLedgerList.innerHTML    = '';
-        upcomingScheduleList.innerHTML= '';
-
-        const systemToday = new Date();
-        systemToday.setHours(0, 0, 0, 0);
-
-        const focusYear  = calendarFocusDate.getFullYear();
-        const focusMonth = calendarFocusDate.getMonth();
-        const startOfFocusMonth = new Date(focusYear, focusMonth, 1, 0, 0, 0);
-        const endOfFocusMonth   = new Date(focusYear, focusMonth + 1, 0, 23, 59, 59);
-
-        // ── Build the "cleared" (past) ledger items for the focused month ──
-        const historyExecutionItems = [];
-
-        transactions.forEach(t => {
-            const start = new Date(t.date + 'T00:00:00');
-
-            if (!t.frequency || t.frequency === 'one-time') {
-                if (start >= startOfFocusMonth && start <= endOfFocusMonth && start <= systemToday) {
-                    const ds = start.toISOString().split('T')[0];
-                    if (!deletedExceptions.some(ex => ex.baseId === t.id && ex.date === ds)) {
-                        historyExecutionItems.push({ ...t, computedDate: new Date(start) });
-                    }
-                }
-                return;
-            }
-
-            let scan = new Date(start);
-            while (scan <= endOfFocusMonth) {
-                if (scan >= startOfFocusMonth && scan <= systemToday) {
-                    const ds = scan.toISOString().split('T')[0];
-                    if (!deletedExceptions.some(ex => ex.baseId === t.id && ex.date === ds)) {
-                        historyExecutionItems.push({ ...t, computedDate: new Date(scan) });
-                    }
-                }
-                advanceByFrequency(scan, t.frequency);
-            }
-        });
-
-        historyExecutionItems.sort((a, b) => a.computedDate - b.computedDate);
-
-        // Running total starts from rollover (already computed)
-        let calculatedRunningTotal = rolloverBalance;
-
-        historyExecutionItems.forEach(instance => {
-            if (instance.type === 'income') calculatedRunningTotal += instance.amount;
-            else calculatedRunningTotal -= instance.amount;
-
-            const fmt    = { minimumFractionDigits: 2, maximumFractionDigits: 2 };
-            const fmtAmt = instance.amount.toLocaleString('en-US', fmt);
-            const fmtRun = calculatedRunningTotal.toLocaleString('en-US', fmt);
-            const prettyDate = instance.computedDate.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
-            const dateISOStr = instance.computedDate.toISOString().split('T')[0];
-            const freqTag = (instance.frequency && instance.frequency !== 'one-time')
-                ? `<span class="recurring-badge">🔁 ${instance.frequency}</span>` : '';
-
-            const li = document.createElement('li');
-            li.className = 'transaction-item';
-            li.innerHTML = `
-                <div class="transaction-info">
-                    <span class="transaction-description">${instance.description} ${freqTag}</span>
-                    <span class="transaction-date">${prettyDate}</span>
-                    <span class="running-total-box">Balance: <span class="running-total-value">$${fmtRun}</span></span>
-                </div>
-                <div class="transaction-side-metrics">
-                    <span class="transaction-amount ${instance.type === 'income' ? 'income' : 'expense'}">${instance.type === 'income' ? '+' : '-'}$${fmtAmt}</span>
-                    <button class="delete-btn" onclick="executeSplitDeletionTrigger(${instance.id}, '${dateISOStr}', '${instance.description}')">&times;</button>
-                </div>`;
-            // Most-recent first
-            activeLedgerList.insertBefore(li, activeLedgerList.firstChild);
-        });
-
-        // ── Build the upcoming (future) list ──────────────────────────────────
-        const prospectiveTimelineItems = [];
-
-        transactions.forEach(t => {
-            const start = new Date(t.date + 'T00:00:00');
-
-            if (!t.frequency || t.frequency === 'one-time') {
-                if (start > systemToday && start >= startOfFocusMonth && start <= endOfFocusMonth) {
-                    prospectiveTimelineItems.push({ ...t, computedDate: new Date(start) });
-                }
-                return;
-            }
-
-            let scan = new Date(start);
-            while (scan <= endOfFocusMonth) {
-                if (scan > systemToday && scan >= startOfFocusMonth) {
-                    const ds = scan.toISOString().split('T')[0];
-                    if (!deletedExceptions.some(ex => ex.baseId === t.id && ex.date === ds)) {
-                        prospectiveTimelineItems.push({ ...t, computedDate: new Date(scan) });
-                    }
-                }
-                advanceByFrequency(scan, t.frequency);
-            }
-        });
-
-        prospectiveTimelineItems.sort((a, b) => a.computedDate - b.computedDate);
-
-        prospectiveTimelineItems.forEach(item => {
-            const fmt    = { minimumFractionDigits: 2, maximumFractionDigits: 2 };
-            const fmtAmt = item.amount.toLocaleString('en-US', fmt);
-            const prettyDate = item.computedDate.toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
-            const dateISOStr = item.computedDate.toISOString().split('T')[0];
-            const freqTag = (item.frequency && item.frequency !== 'one-time')
-                ? `<span class="recurring-badge">🔁 ${item.frequency}</span>` : '';
-
-            const li = document.createElement('li');
-            li.className = `transaction-item upcoming-${item.type}`;
-            li.innerHTML = `
-                <div class="transaction-info">
-                    <span class="transaction-description">${item.description} ${freqTag}</span>
-                    <span class="transaction-date">📅 ${prettyDate}</span>
-                </div>
-                <div class="transaction-side-metrics">
-                    <span class="transaction-amount ${item.type === 'income' ? 'income' : 'expense'}">${item.type === 'income' ? '+' : '-'}$${fmtAmt}</span>
-                    <button class="delete-btn" onclick="executeSplitDeletionTrigger(${item.id}, '${dateISOStr}', '${item.description}')">&times;</button>
-                </div>`;
-            upcomingScheduleList.appendChild(li);
-        });
+    /** Closes the form and makes it ready for a new one */
+    function stopEditing() {
+        editing = null;
+        if (entry.open) entry.close();
+        form.reset();
+        $('date').value = today();
+        $('form-title').innerText = 'Add Transaction';
+        $('submit-btn').innerText = 'Log Transaction';
     }
+    $('cancel-edit-btn').addEventListener('click', stopEditing);
+    entry.addEventListener('cancel', e => { e.preventDefault(); stopEditing(); });   // Escape, or Back on a phone
 
-    // ── Dashboard totals ──────────────────────────────────────────────────────
-    function updateDashboard() {
-        const systemToday = new Date();
-        systemToday.setHours(0, 0, 0, 0);
-
-        const focusYear  = calendarFocusDate.getFullYear();
-        const focusMonth = calendarFocusDate.getMonth();
-        const startOfFocusMonth = new Date(focusYear, focusMonth, 1, 0, 0, 0);
-        const endOfFocusMonth   = new Date(focusYear, focusMonth + 1, 0, 23, 59, 59);
-
-        const monthNames = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
-        const contextString = `${monthNames[focusMonth]} ${focusYear} View`;
-        incomeContextLabel.innerText  = contextString;
-        expenseContextLabel.innerText = contextString;
-        balanceContextLabel.innerText = contextString;
-
-        let focusedIncomeCleared   = 0;
-        let focusedExpenseCleared  = 0;
-        let focusedIncomeRemaining = 0;
-        let focusedExpenseRemaining= 0;
-
-        transactions.forEach(t => {
-            const start = new Date(t.date + 'T00:00:00');
-
-            if (!t.frequency || t.frequency === 'one-time') {
-                if (start >= startOfFocusMonth && start <= endOfFocusMonth) {
-                    const ds = start.toISOString().split('T')[0];
-                    if (!deletedExceptions.some(ex => ex.baseId === t.id && ex.date === ds)) {
-                        if (start <= systemToday) {
-                            if (t.type === 'income') focusedIncomeCleared   += t.amount;
-                            else                     focusedExpenseCleared  += t.amount;
-                        } else {
-                            if (t.type === 'income') focusedIncomeRemaining += t.amount;
-                            else                     focusedExpenseRemaining+= t.amount;
-                        }
-                    }
-                }
-                return;
-            }
-
-            let scan = new Date(start);
-            while (scan <= endOfFocusMonth) {
-                if (scan >= startOfFocusMonth) {
-                    const ds = scan.toISOString().split('T')[0];
-                    if (!deletedExceptions.some(ex => ex.baseId === t.id && ex.date === ds)) {
-                        if (scan <= systemToday) {
-                            if (t.type === 'income') focusedIncomeCleared   += t.amount;
-                            else                     focusedExpenseCleared  += t.amount;
-                        } else {
-                            if (t.type === 'income') focusedIncomeRemaining += t.amount;
-                            else                     focusedExpenseRemaining+= t.amount;
-                        }
-                    }
-                }
-                advanceByFrequency(scan, t.frequency);
-            }
-        });
-
-        // Net balance for transactions cleared so far this month, plus rollover
-        const clearedBalance        = rolloverBalance + (focusedIncomeCleared - focusedExpenseCleared);
-        const totalForecastedBalance= clearedBalance + focusedIncomeRemaining - focusedExpenseRemaining;
-
-        // Show rollover line only when it's non-zero
-        if (rolloverIndicator) {
-            rolloverIndicator.innerText = rolloverBalance !== 0
-                ? `Includes $${rolloverBalance.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })} Rollover`
-                : '';
-        }
-
-        const fmt = { minimumFractionDigits: 2, maximumFractionDigits: 2 };
-        incomeDisplay.innerText           = `$${focusedIncomeCleared.toLocaleString('en-US', fmt)}`;
-        expenseDisplay.innerText          = `$${focusedExpenseCleared.toLocaleString('en-US', fmt)}`;
-        balanceDisplay.innerText          = `$${clearedBalance.toLocaleString('en-US', fmt)}`;
-        scheduledIncomeDisplay.innerText  = `$${focusedIncomeRemaining.toLocaleString('en-US', fmt)}`;
-        upcomingExpensesDisplay.innerText = `$${focusedExpenseRemaining.toLocaleString('en-US', fmt)}`;
-        projectedBalanceDisplay.innerText = `$${totalForecastedBalance.toLocaleString('en-US', fmt)}`;
-
-        balanceDisplay.className = clearedBalance < 0 ? 'value expense'
-                                 : clearedBalance > 0 ? 'value positive-green'
-                                 : 'value neutral';
-        projectedBalanceDisplay.className = totalForecastedBalance < 0 ? 'proj-val coral-tint'
-                                          : totalForecastedBalance > 0 ? 'proj-val green-tint'
-                                          : 'proj-val';
-    }
-
-    // ── Main sync ─────────────────────────────────────────────────────────────
-    function syncDashboardAndVisuals() {
-        computeRollover();      // Must run first — sets shared rolloverBalance
-        renderCalendarGrid();
-        renderLists();          // Uses rolloverBalance for running totals
-        updateDashboard();      // Uses rolloverBalance for net balance card
-    }
-
-    // ── Form submit ───────────────────────────────────────────────────────────
-    form.addEventListener('submit', (e) => {
+    form.addEventListener('submit', async e => {
         e.preventDefault();
-        if (!descriptionInput.value.trim() || !amountInput.value.trim() || !dateInput.value) return;
-        transactions.push({
-            id: Date.now(),
-            description: descriptionInput.value.trim(),
-            amount: parseFloat(amountInput.value),
-            date: dateInput.value,
-            type: typeInput.value,
-            frequency: frequencyInput.value
+        const next = cleaned({ description: $('description').value, amount: $('amount').value, date: $('date').value, type: $('type').value, frequency: $('frequency').value });
+        if (!next || !$('description').value.trim()) return;
+        const old = editing && transactions.find(t => t.id === editing.id);
+        if (!old) { change(`Added ${next.description}`, () => transactions.push(next)); stopEditing(); return; }
+
+        const { date } = editing;
+        let which = 'all';
+        if (recurs(old)) {
+            which = await ask('Edit repeating transaction', `${old.description} repeats ${old.frequency}. What should change?`,
+                [['Only this one', 'one'], ['This and later ones', 'later'], ['The whole series', 'all']]);
+            if (!which) return;
+        }
+        change(`Changed ${next.description}`, () => {
+            if (which === 'one') { deletedExceptions.push({ baseId: old.id, date }); transactions.push({ ...next, frequency: 'one-time' }); return; }
+            if (which === 'later') {
+                if (old.end && recurs(next)) next.end = old.end;
+                deletedExceptions = deletedExceptions.map(ex => ex.baseId === old.id && ex.date > date ? { ...ex, baseId: next.id } : ex);
+                endBefore(old, date);
+                transactions.push(next);
+            } else {
+                // The picked date may be a later one of the series: its start moves by as much as that one did
+                const start = recurs(old) ? addDays(old.date, (toMs(next.date) - toMs(date)) / DAY) : next.date;
+                Object.assign(old, next, { id: old.id, date: start });
+                if (!recurs(old)) { delete old.end; deletedExceptions = deletedExceptions.filter(ex => ex.baseId !== old.id); }
+            }
+            deletedExceptions = snapExceptions(deletedExceptions, transactions);
         });
-        updateLocalStorage();
-        init();
-        descriptionInput.value = '';
-        amountInput.value = '';
-        dateInput.value = todayStr;
-        frequencyInput.value = 'one-time';
+        stopEditing();
     });
 
     // ── Delete ────────────────────────────────────────────────────────────────
-    function executeSplitDeletionTrigger(baseId, instanceDateStr, labelName) {
-        const sourceMatch = transactions.find(t => t.id === baseId);
-        if (!sourceMatch || !sourceMatch.frequency || sourceMatch.frequency === 'one-time') {
-            transactions = transactions.filter(t => t.id !== baseId);
-            updateLocalStorage(); init(); return;
-        }
-        if (confirm(`Manage Recurring Transaction: "${labelName}"\n\nOK: Delete this instance.\nCancel: Delete the entire series.`)) {
-            deletedExceptions.push({ baseId, date: instanceDateStr });
-            localStorage.setItem('deletedExceptions', JSON.stringify(deletedExceptions));
-        } else {
-            transactions = transactions.filter(t => t.id !== baseId);
-            deletedExceptions = deletedExceptions.filter(ex => ex.baseId !== baseId);
-            localStorage.setItem('deletedExceptions', JSON.stringify(deletedExceptions));
-            updateLocalStorage();
-        }
-        updateLocalStorage(); init();
+    function drop(id) {
+        transactions = transactions.filter(t => t.id !== id);
+        deletedExceptions = deletedExceptions.filter(ex => ex.baseId !== id);
     }
+    /** Ends a series before a date; with nothing left before it, the series goes */
+    function endBefore(t, date) {
+        const end = addDays(date, -1);
+        if (occurrences(t, t.date, end).length) t.end = end; else drop(t.id);
+    }
+    async function remove(t, date) {
+        let which = 'all';
+        if (recurs(t)) {
+            which = await ask('Delete repeating transaction', `${t.description} repeats ${t.frequency}. What should go?`,
+                [['Only this one', 'one'], ['This and later ones', 'later', true], ['The whole series', 'all', true]]);
+            if (!which) return;
+        }
+        closeDay();
+        if (editing?.id === t.id) stopEditing();
+        change(`Deleted ${t.description}`, () => {
+            if (which === 'one') deletedExceptions.push({ baseId: t.id, date });
+            else if (which === 'later') endBefore(t, date);
+            else drop(t.id);
+        });
+    }
+
+    // ── Calendar navigation ───────────────────────────────────────────────────
+    function go(y, m) { focus = { y: y + Math.floor(m / 12), m: (m + 12) % 12 }; closeDay(); render(); }
+    $('prev-month-btn').addEventListener('click', () => go(focus.y, focus.m - 1));
+    $('next-month-btn').addEventListener('click', () => go(focus.y, focus.m + 1));
+    $('today-btn').addEventListener('click', () => { const { y, m } = parts(today()); go(y, m); });
+    $('close-modal-btn').addEventListener('click', closeDay);
 
     // ── Settings drawer ───────────────────────────────────────────────────────
-    openSettingsBtn.addEventListener('click', () => drawer.classList.add('open'));
-    closeSettingsBtn.addEventListener('click', () => drawer.classList.remove('open'));
-    document.addEventListener('click', (e) => {
-        if (!drawer.contains(e.target) && e.target !== openSettingsBtn) drawer.classList.remove('open');
-    });
+    const drawer = $('settings-drawer');
+    function openDrawer(open) {
+        drawer.classList.toggle('open', open);
+        document.body.style.overflow = open ? 'hidden' : '';   // the page behind it doesn't scroll
+    }
+    $('open-settings-btn').addEventListener('click', e => { e.stopPropagation(); openDrawer(true); });
+    $('close-settings-btn').addEventListener('click', () => openDrawer(false));
+    document.addEventListener('click', e => { if (drawer.classList.contains('open') && !drawer.contains(e.target) && !e.target.closest?.('dialog') && !$('toast').contains(e.target)) openDrawer(false); });
+    document.addEventListener('keydown', e => { if (e.key === 'Escape' && !$('ask-dialog').open && !entry.open) { openDrawer(false); closeDay(); } });
 
     // ── Wallpaper ─────────────────────────────────────────────────────────────
-    selectWallBtn.addEventListener('click', () => wallInput.click());
-    wallInput.addEventListener('change', function () {
-        const file = this.files[0];
-        if (!file) return;
-        const reader = new FileReader();
-        reader.addEventListener('load', function () {
-            applyWallpaper(this.result);
-            localStorage.setItem('customWallpaper', this.result);
-        });
-        reader.readAsDataURL(file);
-    });
-    resetWallBtn.addEventListener('click', () => {
-        localStorage.removeItem('customWallpaper');
-        document.body.style.backgroundImage = '';
-        resetWallBtn.style.display = 'none';
+    const wallInput = $('wallpaper-input');
+    function showWallpaper(url) {
+        document.body.style.backgroundImage = url ? `linear-gradient(rgba(5,7,12,0.8), rgba(11,15,25,0.8)), url('${url}')` : '';
+        $('reset-wall-btn').style.display = url ? '' : 'none';
+    }
+    $('select-wall-btn').addEventListener('click', () => wallInput.click());
+    wallInput.addEventListener('change', async () => {
+        const file = wallInput.files[0];
         wallInput.value = '';
-    });
-    function applyWallpaper(dataUrl) {
-        document.body.style.backgroundImage = `linear-gradient(rgba(5,7,12,0.8), rgba(11,15,25,0.8)), url('${dataUrl}')`;
-        resetWallBtn.style.display = 'block';
-    }
-    function checkSavedWallpaper() {
-        const saved = localStorage.getItem('customWallpaper');
-        if (saved) applyWallpaper(saved);
-    }
-
-    // ── Calendar nav ──────────────────────────────────────────────────────────
-    prevMonthBtn.addEventListener('click', () => { calendarFocusDate.setMonth(calendarFocusDate.getMonth() - 1); syncDashboardAndVisuals(); });
-    nextMonthBtn.addEventListener('click', () => { calendarFocusDate.setMonth(calendarFocusDate.getMonth() + 1); syncDashboardAndVisuals(); });
-
-    // ── Import / Export / PDF / Reset ─────────────────────────────────────────
-    importBtn.addEventListener('click', () => importFileInput.click());
-    importFileInput.addEventListener('change', (e) => {
-        const file = e.target.files[0];
         if (!file) return;
-        const reader = new FileReader();
-        reader.onload = (ev) => {
-            try {
-                const data = JSON.parse(ev.target.result);
-                if (confirm("Import data? This will merge/overwrite your current tracker.")) {
-                    transactions        = data.ledgerRecords;
-                    deletedExceptions   = data.historicalExemptions || [];
-                    updateLocalStorage();
-                    init();
-                    alert("Import complete!");
-                }
-            } catch { alert("Invalid file format."); }
-        };
-        reader.readAsText(file);
+        try {
+            // Made smaller first: the browser only keeps about 5 MB for the whole site
+            const img = await createImageBitmap(file), k = Math.min(1, 1920 / Math.max(img.width, img.height));
+            const c = el('canvas', { width: Math.max(1, Math.round(img.width * k)), height: Math.max(1, Math.round(img.height * k)) });
+            c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+            const url = c.toDataURL('image/jpeg', 0.82);
+            showWallpaper(url);
+            try { localStorage.setItem('customWallpaper', url); } catch { toast('No room to keep this picture: it goes when the page closes.'); }
+        } catch { toast("That picture can't be opened."); }
     });
+    $('reset-wall-btn').addEventListener('click', () => { localStorage.removeItem('customWallpaper'); showWallpaper(null); });
 
-    
-
-    exportBtn.addEventListener('click', () => {
-        if (transactions.length === 0) { alert("Your ledger is empty."); return; }
+    // ── Save, load, reset ─────────────────────────────────────────────────────
+    $('export-month-btn').addEventListener('click', () => {
+        if (!transactions.length) { toast('Your ledger is empty.'); return; }
         const pkg = { exportedAt: new Date().toISOString(), ledgerRecords: transactions, historicalExemptions: deletedExceptions };
-        const a = document.createElement('a');
-        a.href = "data:text/json;charset=utf-8," + encodeURIComponent(JSON.stringify(pkg, null, 4));
-        a.download = `Budget-Report-${new Date().getFullYear()}.json`;
-        document.body.appendChild(a); a.click(); a.remove();
-        alert("Export successful!");
+        const url = URL.createObjectURL(new Blob([JSON.stringify(pkg, null, 4)], { type: 'application/json' }));
+        const a = el('a', { href: url, download: `Budget-Report-${today()}.json` });
+        document.body.append(a); a.click(); a.remove();
+        setTimeout(() => URL.revokeObjectURL(url), 10000);
+        toast('Data saved to a file');
     });
 
-    resetBtn.addEventListener('click', () => {
-    if (confirm("⚠️ Reset Budget? This will wipe all data. Make sure you saved!")) {
-        localStorage.clear();
-        transactions = [];
-        deletedExceptions = [];
-        location.reload(); // The safest way to "reset" the UI entirely
+    /** What's in a saved file, or null when it isn't one of this app's */
+    function readBackup(text) {
+        let data;
+        try { data = JSON.parse(text); } catch { return null; }
+        if (!data || !Array.isArray(data.ledgerRecords)) return null;
+        const items = data.ledgerRecords.map(cleaned);
+        if (items.includes(null)) return null;
+        const seen = new Set();
+        items.forEach(t => { if (seen.has(t.id)) t.id = newId(); seen.add(t.id); });
+        return { items, exceptions: snapExceptions(Array.isArray(data.historicalExemptions) ? data.historicalExemptions : [], items) };
     }
-});
+    const fileInput = $('import-file-input');
+    $('import-btn').addEventListener('click', () => fileInput.click());
+    fileInput.addEventListener('change', async () => {
+        const file = fileInput.files[0];
+        if (!file) return;
+        const text = await file.text().catch(() => '');
+        fileInput.value = '';
+        const data = readBackup(text);
+        if (!data) { toast("That isn't a Pro Budget file. Nothing was changed."); return; }
+        const n = data.items.length;
+        if (!await ask('Load data', `Replace what's here now with the ${n} transaction${n === 1 ? '' : 's'} in this file?`, [['Load it', true]])) return;
+        stopEditing();
+        change('Data loaded', () => { transactions = data.items; deletedExceptions = data.exceptions; });
+        openDrawer(false);
+    });
 
- 
-    // ── localStorage ─────────────────────────────────────────────────────────
-    function updateLocalStorage() { localStorage.setItem('transactions', JSON.stringify(transactions)); }
+    $('master-reset-btn').addEventListener('click', async () => {
+        if (!await ask('Reset Pro Budget', 'This deletes all your transactions and the wallpaper. Use Save Data first if you may want them back.', [['Delete everything', true, true]])) return;
+        // Only this app's own things: other pages on the same site keep theirs
+        for (const k of ['customWallpaper', 'transactions-damaged', 'deletedExceptions-damaged']) localStorage.removeItem(k);
+        showWallpaper(null);
+        stopEditing();
+        change('Everything deleted', () => { transactions = []; deletedExceptions = []; });
+        openDrawer(false);
+    });
 
-    // ── Bootstrap ─────────────────────────────────────────────────────────────
-    function init() {
-        
-        checkSavedWallpaper();
-        syncDashboardAndVisuals();
-        
-    }
-    
-    init();
+    // ── Start ─────────────────────────────────────────────────────────────────
+    // Changed in another tab, or left open overnight: show what's true now
+    window.addEventListener('storage', e => { if (e.key === null || e.key === 'transactions' || e.key === 'deletedExceptions') { ({ items: transactions, exceptions: deletedExceptions } = readAll()); render(); } });
+    let shownOn = today();
+    document.addEventListener('visibilitychange', () => { if (!document.hidden && shownOn !== today()) { shownOn = today(); if (!editing) $('date').value = shownOn; render(); } });
+
+    showWallpaper(localStorage.getItem('customWallpaper'));
+    stopEditing();
+    render();
 </script>
 </body>
 </html>
